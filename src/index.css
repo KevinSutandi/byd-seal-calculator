@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply m-0 min-w-[320px] min-h-screen;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  /* Custom slider styles */
+  .slider {
+    @apply w-full h-2 rounded-md bg-gray-300 outline-none appearance-none;
+    -webkit-appearance: none;
+    touch-action: pan-y;
+  }
+
+  .slider::-webkit-slider-thumb {
+    @apply w-6 h-6 rounded-full bg-gray-600 cursor-pointer shadow-sm transition-all;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .slider::-webkit-slider-thumb:hover {
+    @apply bg-gray-700 scale-110;
+  }
+
+  .slider::-moz-range-thumb {
+    @apply w-6 h-6 rounded-full bg-gray-600 cursor-pointer border-0 shadow-sm transition-all;
+  }
+
+  .slider::-moz-range-thumb:hover {
+    @apply bg-gray-700 scale-110;
+  }
+
+  @media (max-width: 768px) {
+    .slider {
+      @apply h-2.5;
+    }
+    .slider::-webkit-slider-thumb {
+      @apply w-7 h-7;
+    }
+    .slider::-moz-range-thumb {
+      @apply w-7 h-7;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .slider {
+      @apply h-3;
+    }
+    .slider::-webkit-slider-thumb {
+      @apply w-8 h-8;
+    }
+    .slider::-moz-range-thumb {
+      @apply w-8 h-8;
+    }
+  }
+}
